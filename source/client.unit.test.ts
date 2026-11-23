@@ -610,6 +610,39 @@ describe('waltClient candles', () => {
     expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/candles/batch')
     expect(JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body))).toStrictEqual({ requests })
   })
+
+  it('posts one request and returns its series', async () => {
+    expect.assertions(3)
+
+    const series = {
+      ticker: 'BTC/EUR/SPOT',
+      resolution: '1h',
+      start_ts: 1,
+      candles: [],
+      sourceTickers: [{ ticker: 'BTC/USD/SPOT', rate: '2' }]
+    }
+    const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse(series))
+    const request = { ticker: 'BTC/EUR/SPOT', resolution: '1h', limit: 2 }
+
+    expect(await makeClient(fetchImpl).candleSeries(request)).toStrictEqual(series)
+    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/candles')
+    expect(JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body))).toStrictEqual(request)
+  })
+})
+
+describe('waltClient latestRates', () => {
+  it('posts the tickers and returns the rates', async () => {
+    expect.assertions(3)
+
+    const rates = [{ ticker: 'BTC/USD/SPOT', rate: '2' }]
+    const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse({ rates }))
+
+    expect(await makeClient(fetchImpl).latestRates(['BTC/USD/SPOT', 'ABC/USD/SPOT'])).toStrictEqual(rates)
+    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/latest-rates')
+    expect(JSON.parse(String(fetchImpl.mock.calls[0]?.[1]?.body))).toStrictEqual({
+      tickers: ['BTC/USD/SPOT', 'ABC/USD/SPOT']
+    })
+  })
 })
 
 describe('waltClient exchange', () => {

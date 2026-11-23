@@ -15,7 +15,7 @@ export type {
 } from '~/api/accounts.ts'
 export type { PnlPosition, Pnl, PnlTotals, PortfolioFlows, PortfolioHistory, PortfolioPeriod } from '~/api/analytics.ts'
 export type { Balance, Balances } from '~/api/balances.ts'
-export type { Candle, CandleRequest, CandleSeries } from '~/api/candles.ts'
+export type { Candle, CandleRequest, CandleSeries, TickerRate } from '~/api/candles.ts'
 export type {
   EarnAccessPolicy,
   EarnAccount,

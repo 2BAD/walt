@@ -85,6 +85,8 @@ type WaltClient = {
   priceAtTime(currency: string, lookup: { amount: number | string; time: Date | string }): Promise<PriceAtTime>
   localCurrency(): Promise<FiatCurrency>
   candles(requests: CandleRequest[]): Promise<CandleSeries[]>
+  candleSeries(request: CandleRequest): Promise<CandleSeries>
+  latestRates(tickers: string[]): Promise<TickerRate[]>
 
   availableExchanges(): Promise<AvailableExchanges>
   exchangeQuote(request: { from: string; to: string; amount: number | string }): Promise<ExchangeQuote>

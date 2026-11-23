@@ -1,7 +1,7 @@
 import type { Accounts, Charts, Coin, CoinDetails, FiatCurrency, PriceAtTime } from '~/api/accounts.ts'
 import type { Pnl, PortfolioHistory } from '~/api/analytics.ts'
 import type { Balances } from '~/api/balances.ts'
-import type { CandleRequest, CandleSeries } from '~/api/candles.ts'
+import type { CandleRequest, CandleSeries, TickerRate } from '~/api/candles.ts'
 import type { EarnCampaign, EarnRate, EarnTransaction, EarnTransactionsPage } from '~/api/earn.ts'
 import type { AvailableExchanges, Exchange, ExchangeQuote, ExchangeRequest } from '~/api/exchange.ts'
 import type { Ipo, IpoDetails } from '~/api/ipo.ts'
@@ -373,6 +373,20 @@ export class WaltClient {
       { requests }
     )
     return responses
+  }
+
+  candleSeries(request: CandleRequest): Promise<CandleSeries> {
+    return this.transport.post<CandleSeries>('/kandelabr/public-api/v1/candles', request)
+  }
+
+  /**
+   * @param tickers - In the format `candles()` takes. Unknown ones are left out of the result.
+   */
+  async latestRates(tickers: string[]): Promise<TickerRate[]> {
+    const { rates } = await this.transport.post<{ rates: TickerRate[] }>('/kandelabr/public-api/v1/latest-rates', {
+      tickers
+    })
+    return rates
   }
 
   coin(currency: string): Promise<CoinDetails> {

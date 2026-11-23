@@ -9,10 +9,14 @@ export type CandleRequest = {
 
 export type Candle = { o: string; h: string; l: string; c: string; v: string }
 
+export type TickerRate = { ticker: string; rate: string }
+
 export type CandleSeries = {
   ticker: string
   resolution: string
   /** Opening time of the first candle, in ms. */
   start_ts: number
   candles: Candle[]
+  /** The USD tickers a non-USD series is derived from, with their latest rates. Absent on a USD series. */
+  sourceTickers?: TickerRate[]
 }
