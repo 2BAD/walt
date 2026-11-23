@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `candleSeries()` to fetch price candles for one asset
 - Added `latestRates()` to fetch the latest rate for several tickers in one request
 - Added the `sourceTickers` field to `CandleSeries`, listing the USD rates a non-USD series is derived from
+- `CandleRequest` takes a `start_ts` and `end_ts` range in place of `limit`
 
 ## [3.0.0] - 2026-11-20
 

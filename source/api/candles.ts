@@ -3,9 +3,18 @@ export type CandleRequest = {
   ticker: string
   /** Accepted: `1m`, `5m`, `15m`, `1h`, `4h`, `1d`, `1w`, `1mo`. */
   resolution: string
-  /** At least 1. The whole batch may ask for 3000 candles at most. */
-  limit: number
-}
+} & (
+  | {
+      /** The latest candles, at least 1. A request, or a whole batch, may ask for 3000 candles at most. */
+      limit: number
+    }
+  | {
+      /** In ms. A request, or a whole batch, may span 3000 candles at most. */
+      start_ts: number
+      /** In ms. */
+      end_ts: number
+    }
+)
 
 export type Candle = { o: string; h: string; l: string; c: string; v: string }
 

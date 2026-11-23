@@ -380,7 +380,7 @@ export class WaltClient {
   }
 
   /**
-   * @param tickers - In the format `candles()` takes. Unknown ones are left out of the result.
+   * @param tickers - In the format `candles()` takes, 20 at most. Unknown ones are left out of the result.
    */
   async latestRates(tickers: string[]): Promise<TickerRate[]> {
     const { rates } = await this.transport.post<{ rates: TickerRate[] }>('/kandelabr/public-api/v1/latest-rates', {

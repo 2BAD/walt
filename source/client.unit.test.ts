@@ -622,7 +622,7 @@ describe('waltClient candles', () => {
       sourceTickers: [{ ticker: 'BTC/USD/SPOT', rate: '2' }]
     }
     const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse(series))
-    const request = { ticker: 'BTC/EUR/SPOT', resolution: '1h', limit: 2 }
+    const request = { ticker: 'BTC/EUR/SPOT', resolution: '1h', start_ts: 0, end_ts: 7_200_000 }
 
     expect(await makeClient(fetchImpl).candleSeries(request)).toStrictEqual(series)
     expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/candles')
