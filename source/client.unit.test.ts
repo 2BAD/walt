@@ -247,10 +247,12 @@ describe('waltClient', () => {
   it('reads the local currency', async () => {
     expect.assertions(2)
 
-    const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse({ local_currency: 'USD' }))
+    const fetchImpl = vi.fn<typeof fetch>(async () =>
+      jsonResponse({ status: 'SUCCESS', data: { localCurrency: 'USD' } })
+    )
     const currency = await makeClient(fetchImpl).localCurrency()
 
-    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/api/v1/currencies/local_currency/')
+    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/user-profile/public-api/v1/profile/get')
     expect(currency).toBe('USD')
   })
 

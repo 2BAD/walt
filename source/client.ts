@@ -107,10 +107,10 @@ export class WaltClient {
   }
 
   async localCurrency(): Promise<FiatCurrency> {
-    const { local_currency } = await this.transport.get<{ local_currency: FiatCurrency }>(
-      '/api/v1/currencies/local_currency/'
+    const { data } = await this.transport.get<{ data: { localCurrency: FiatCurrency } }>(
+      '/user-profile/public-api/v1/profile/get'
     )
-    return local_currency
+    return data.localCurrency
   }
 
   /**

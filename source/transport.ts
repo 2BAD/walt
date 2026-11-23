@@ -27,7 +27,7 @@ export class WaltRequestError extends WaltError {
 }
 
 const RETRYABLE_STATUS = new Set([0, 429, 502, 503, 504])
-const BEARER_SERVICES = ['/emporos/', '/portmone/', '/kandelabr/']
+const BEARER_SERVICES = ['/emporos/', '/portmone/', '/kandelabr/', '/user-profile/']
 
 const MAX_RETRY_DELAY_MS = 30_000
 
