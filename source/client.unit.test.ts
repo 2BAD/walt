@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
+import type { CandleRequest } from '~/api/candles.ts'
 import { WaltClient } from '~/client.ts'
 import { WaltAuthError, WaltError, WaltRequestError } from '~/transport.ts'
 
@@ -453,6 +454,16 @@ describe('waltClient limit orders', () => {
 
     expect(await makeClient(fetchImpl).limitOrderTokens()).toStrictEqual([{ code: 'BTC' }])
   })
+
+  it('returns the trading schedule by currency', async () => {
+    expect.assertions(2)
+
+    const schedule = { open: false, session: 'extended', since: 'a', until: 'b', next_session: 'regular', today: [] }
+    const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse({ currencies: { AAAx: schedule } }))
+
+    expect(await makeClient(fetchImpl).tradingSchedule()).toStrictEqual({ AAAx: schedule })
+    expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/emporos/public-api/schedule')
+  })
 })
 
 describe('waltClient ipo', () => {
@@ -606,7 +617,7 @@ describe('waltClient candles', () => {
 
     const series = [{ ticker: 'BTC/USD/SPOT', resolution: '5m', start_ts: 1, candles: [] }]
     const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse({ responses: series }))
-    const requests = [{ ticker: 'BTC/USD/SPOT', resolution: '5m', limit: 6 }]
+    const requests: CandleRequest[] = [{ ticker: 'BTC/USD/SPOT', resolution: '5m', limit: 6 }]
 
     expect(await makeClient(fetchImpl).candles(requests)).toStrictEqual(series)
     expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/candles/batch')
@@ -624,7 +635,7 @@ describe('waltClient candles', () => {
       sourceTickers: [{ ticker: 'BTC/USD/SPOT', rate: '2' }]
     }
     const fetchImpl = vi.fn<typeof fetch>(async () => jsonResponse(series))
-    const request = { ticker: 'BTC/EUR/SPOT', resolution: '1h', start_ts: 0, end_ts: 7_200_000 }
+    const request: CandleRequest = { ticker: 'BTC/EUR/SPOT', resolution: '1h', start_ts: 0, end_ts: 7_200_000 }
 
     expect(await makeClient(fetchImpl).candleSeries(request)).toStrictEqual(series)
     expect(fetchImpl.mock.calls[0]?.[0]).toBe('https://walletbot.me/kandelabr/public-api/v1/candles')

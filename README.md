@@ -97,6 +97,7 @@ type WaltClient = {
   limitOrderQuote(baseCurrency: string, order: { side: 'BUY' | 'SELL'; priceLimit: number | string } & ({ amount: number | string } | { quantity: number | string })): Promise<LimitOrderQuote>
   limitOrderBounds(baseCurrency: string): Promise<LimitOrderBounds>
   limitOrderTokens(): Promise<LimitOrderToken[]>
+  tradingSchedule(): Promise<Record<string, TradingSchedule>>
 
   ipos(): Promise<Ipo[]>
   ipo(id: number): Promise<IpoDetails>

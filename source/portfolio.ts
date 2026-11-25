@@ -1,3 +1,4 @@
+import type { CandleRequest } from '~/api/candles.ts'
 import type { WaltClient } from '~/client.ts'
 import { WaltError } from '~/transport.ts'
 
@@ -60,7 +61,11 @@ export const portfolio = async (client: WaltClient): Promise<Portfolio> => {
   const staked = accountsTotal - entries.reduce((sum, entry) => sum + entry.fiatValue, 0)
 
   if (data.available_balance_total_fiat_currency === 'USD') {
-    const requests = entries.map((entry) => ({ ticker: `${entry.currency}/USD/SPOT`, resolution: '1m', limit: 1 }))
+    const requests: CandleRequest[] = entries.map((entry) => ({
+      ticker: `${entry.currency}/USD/SPOT`,
+      resolution: '1m',
+      limit: 1
+    }))
     const batches = Array.from({ length: Math.ceil(requests.length / CANDLE_BATCH_SIZE) }, (_, index) =>
       requests.slice(index * CANDLE_BATCH_SIZE, (index + 1) * CANDLE_BATCH_SIZE)
     )

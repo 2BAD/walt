@@ -15,7 +15,7 @@ export type {
 } from '~/api/accounts.ts'
 export type { PnlPosition, Pnl, PnlTotals, PortfolioFlows, PortfolioHistory, PortfolioPeriod } from '~/api/analytics.ts'
 export type { Balance, Balances } from '~/api/balances.ts'
-export type { Candle, CandleRequest, CandleSeries, TickerRate } from '~/api/candles.ts'
+export type { Candle, CandleRequest, CandleResolution, CandleSeries, TickerRate } from '~/api/candles.ts'
 export type {
   EarnAccessPolicy,
   EarnAccount,
@@ -31,6 +31,7 @@ export type {
 export type { AvailableExchanges, Exchange, ExchangeQuote, ExchangeRequest } from '~/api/exchange.ts'
 export type { Ipo, IpoDetails, IpoOrder, IpoStep } from '~/api/ipo.ts'
 export type { LimitOrder, LimitOrderBounds, LimitOrderQuote, LimitOrderToken } from '~/api/limit-orders.ts'
+export type { TradingSchedule } from '~/api/schedule.ts'
 export type {
   PerpContract,
   PerpOrder,

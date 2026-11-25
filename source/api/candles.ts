@@ -1,8 +1,9 @@
+export type CandleResolution = '1m' | '5m' | '15m' | '30m' | '1h' | '4h' | '1d' | '1w' | '1mo'
+
 export type CandleRequest = {
   /** `<currency>/USD/SPOT`, or `<base>/USD/PERP_TRADE` for a perps contract. */
   ticker: string
-  /** Accepted: `1m`, `5m`, `15m`, `1h`, `4h`, `1d`, `1w`, `1mo`. */
-  resolution: string
+  resolution: CandleResolution
 } & (
   | {
       /** The latest candles, at least 1. A request, or a whole batch, may ask for 3000 candles at most. */
@@ -22,7 +23,7 @@ export type TickerRate = { ticker: string; rate: string }
 
 export type CandleSeries = {
   ticker: string
-  resolution: string
+  resolution: CandleResolution
   /** Opening time of the first candle, in ms. */
   start_ts: number
   candles: Candle[]

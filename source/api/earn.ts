@@ -26,6 +26,7 @@ export type EarnBonus = {
   paid_out_amount: string
   duration: number | null
   end_at: string | null
+  enrollment_until: string | null
 }
 
 export type EarnInterestRate = {
@@ -79,6 +80,8 @@ export type EarnCampaign = {
   end_at: string | null
   terms_and_conditions: boolean
   is_deposit_limit_exceeded: boolean
+  /** Falls back to `bonus.enrollment_until` in the app. */
+  enrollment_until: string | null
 }
 
 export type EarnTransaction = {

@@ -13,7 +13,7 @@ export type LimitOrder = {
   fee: string
   fee_currency: string
   total: string
-  /** For example `OPEN`, `CANCELLING`, `CANCELLED` or `FILLED`. */
+  /** For example `OPEN`, `CANCELLING`, `CANCELLED`, `FILLED` or `FAILED`. */
   status: string
   created_at: string
   updated_at: string

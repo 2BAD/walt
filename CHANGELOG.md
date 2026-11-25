@@ -13,10 +13,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added `latestRates()` to fetch the latest rate for several tickers in one request
 - Added the `sourceTickers` field to `CandleSeries`, listing the USD rates a non-USD series is derived from
 - `CandleRequest` takes a `start_ts` and `end_ts` range in place of `limit`
+- Added the `enrollment_until` field to `EarnCampaign` and `EarnBonus`
+- Added the `CandleResolution` type, listing every accepted resolution including `30m`
+- Added `tradingSchedule()` to read the trading hours of every stock token
 
 ### Changed
 
 - `localCurrency()` now reads the currency from your profile, as the Walt app does
+- **Breaking:** `CandleRequest.resolution` now takes a `CandleResolution` instead of any string. Pass one of its values.
+- **Breaking:** `PerpOrder.position` can now be `null`. Check it before reading its fields.
 
 ## [3.0.0] - 2026-11-20
 

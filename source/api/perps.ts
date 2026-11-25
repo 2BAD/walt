@@ -130,7 +130,7 @@ export type PerpOrder = {
   side: string
   /** Seen: `market`. */
   type: string
-  /** Seen: `open`, `close`, `stop_loss`, `take_profit`. */
+  /** `open`, `close`, `stop_loss`, `take_profit`, or `deleverage` for a liquidation. */
   category: string
   status: string
   error_code: unknown
@@ -162,5 +162,5 @@ export type PerpOrder = {
   filled_at: string | null
   canceled_at: unknown
   sort_ts: string
-  position: PerpPositionCore & { fee_quote: unknown; close_price: string }
+  position: (PerpPositionCore & { fee_quote: unknown; close_price: string }) | null
 }

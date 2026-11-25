@@ -21,6 +21,7 @@ import type {
   PerpPositionStatus,
   PerpSystemStatus
 } from '~/api/perps.ts'
+import type { TradingSchedule } from '~/api/schedule.ts'
 import type { Transaction, TransactionDetails, TransactionGateway, TransactionsPage } from '~/api/transactions.ts'
 import { Transport, WaltError } from '~/transport.ts'
 
@@ -295,6 +296,14 @@ export class WaltClient {
       '/emporos/public-api/orders/limit/tokens'
     )
     return tokens
+  }
+
+  /** Trading hours of every stock token, keyed by currency. */
+  async tradingSchedule(): Promise<Record<string, TradingSchedule>> {
+    const { currencies } = await this.transport.get<{ currencies: Record<string, TradingSchedule> }>(
+      '/emporos/public-api/schedule'
+    )
+    return currencies
   }
 
   /** Every IPO the app lists, with your order in each. Past IPOs are not listed. */
